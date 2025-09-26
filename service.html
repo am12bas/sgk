@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Apex - Home Repair Website Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .feature-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .feature-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .feature-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        .feature-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+        .feature-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+        .feature-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #fda12b, #e29024);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color:#fda12b;
+        }
+
+
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: 182333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+
+
+        .feature-card:nth-child(even)::before {
+            background: linear-gradient(90deg, #1e40af, #182333);
+        }
+
+        .feature-card:nth-child(even):hover {
+            border-color: #2563eb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .main-content {
+                padding: 50px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .feature-card h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInFromTop {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #f97316, #ea580c);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ea580c, #dc2626);
+        }
+    </style>
+     <script>
+      fetch("navbar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("navbar").innerHTML = data;
+        });
+    </script>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+   
+
+    <!-- Navbar Start -->
+       <div id="navbar"></div>
+
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center py-5">
+            <h1 class="display-4 text-white animated slideInDown mb-4">Our Sectors</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <!-- <li class="breadcrumb-item"><a class="text-white" href="#"></a></li> -->
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Our Sectors</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item bg-light overflow-hidden h-100">
+                        <img class="img-fluid" src="./imgs/f32ad6_6799b151fa804484a92d6c4bc3217fb4~mv2 (1).jpg" alt="">
+                        <div class="service-text position-relative text-center h-100 p-4">
+                            <h5 class="mb-3">POWER & ENERGY</h5>
+                            <p>SGK Contracts in the Power & Energy sector may be involved in constructing power generation facilities, which can include coal, natural gas, solar, wind, and hydroelectric power plants. Renewable energy projects, such as wind farms and solar installations,</p>
+                            <a class="small" href=""><i class="fa fa-arrow-right ms-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item bg-light overflow-hidden h-100">
+                        <img class="img-fluid" src="./imgs/oil and gas.jpg" alt="">
+                        <div class="service-text position-relative text-center h-100 p-4">
+                            <h5 class="mb-3">OIL & GAS</h5>
+                            <p>In the Oil & Gas industry, SGK Contracts has a proven track record of delivering top-notch services and solutions. Our experience covers the entire spectrum, from exploration and production to refining and distribution. We ensure that every project is executed with the highest standards of safety, efficiency, and environmental responsibility.</p>
+                            <a class="small" href=""><i class="fa fa-arrow-right ms-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item bg-light overflow-hidden h-100">
+                        <img class="img-fluid" src="./imgs/indus.jpeg" alt="">
+                        <div class="service-text position-relative text-center h-100 p-4">
+                            <h5 class="mb-3">REFINERY & EPC</h5>
+                            <p>In the Refinery & EPC sector, SGK Contracts might handle projects from the initial design and procurement of materials to construction and commissioning. These projects often include oil refineries, chemical processing plants, and other industrial facilities. High engineering standards are essential to ensure safety and efficiency in these operations.</p>
+                            <a class="small" href="">READ MORE<i class="fa fa-arrow-right ms-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item bg-light overflow-hidden h-100">
+                        <img class="img-fluid" src="./imgs/wirelesscommunicationnet_659882 (1).jpg" alt="">
+                        <div class="service-text position-relative text-center h-100 p-4">
+                            <h5 class="mb-3">INFRASTRUCTURES</h5>
+                            <p>SGK Contracts' involvement in this sector would encompass the construction and maintenance of critical infrastructure. This can include building roads, highways, bridges, tunnels, and other transportation-related projects. Their work ensures improved connectivity, which is vital for economic development and public safety.</p>
+                            <a class="small" href="">READ MORE<i class="fa fa-arrow-right ms-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item bg-light overflow-hidden h-100">
+                        <img class="img-fluid" src="./imgs/tank.jpg" alt="">
+                        <div class="service-text position-relative text-center h-100 p-4">
+                            <h5 class="mb-3">SEWERAGE, DESAL, WATER, AND WASTE MANAGEMENT</h5>
+                            <p>Within the Sewerage, Desal, Water, and Waste Management sector, the company may focus on water treatment plants, desalination facilities, and sewage systems. Waste management projects can involve landfills, recycling centers, and sustainable waste disposal solutions. Their work here contributes to environmental sustainability and public health.</p>
+                            <a class="small" href=""><i class="fa fa-arrow-right ms-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item bg-light overflow-hidden h-100">
+                        <img class="img-fluid" src="./imgs/roads12.jpg" alt="">
+                        <div class="service-text position-relative text-center h-100 p-4">
+                            <h5 class="mb-3">ROADS & BRIDGES</h5>
+                            <p>SGK Contracts' expertise in Roads and Bridges is a crucial component of their services, focusing specifically on transportation infrastructure. This sector is essential for ensuring efficient travel, trade, and connectivity within and between regions. They use modern engineering techniques to ensure road durability, safety, and smooth traffic flow.</p>
+                            <a class="small" href=""><i class="fa fa-arrow-right ms-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+    <main class="main-content">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Diverse Expertise</h3>
+                    <p>SGK Contracts offers a diverse range of services, from power and energy to oil and gas, infrastructure, and more, showcasing their adaptability and expertise.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Innovation and Technology</h3>
+                    <p>They embrace advanced technologies and innovative solutions to improve project efficiency, sustainability, and safety.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Environmental Responsibility</h3>
+                    <p>SGK Contracts prioritizes sustainability and adheres to strict safety and environmental regulations in their projects.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Global Impact</h3>
+                    <p>Their work extends beyond local communities, contributing to both regional and global energy solutions and economic growth.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Economic Growth</h3>
+                    <p>Their projects stimulate economic development by improving infrastructure, connectivity, and access to essential resources, benefiting the regions they serve.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Comprehensive Solutions</h3>
+                    <p>SGK Contracts provides full lifecycle solutions, from project design and construction to maintenance and repair, ensuring project success and longevity.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+      <!-- Appointment Start -->
+    <div class="container-fluid appointment my-5 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-5 col-md-6 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="border-start border-5 border-primary ps-4 mb-5">
+                        <h6 class="text-white text-uppercase mb-2">Contact Us</h6>
+                        <h1 class="display-6 text-white mb-0">Let’s Get In Touch</h1>
+                    </div>
+                    <p class="text-white mb-0">Have questions or need our assistance? Our team is ready to help you with service and maintenance needs. Reach out using the details below or send us a message using the form.</p>
+                </div>
+                <div class="col-lg-7 col-md-6 wow fadeIn" data-wow-delay="0.5s">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-dark border-0" id="gname" placeholder="Gurdian Name">
+                                    <label for="gname">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control bg-dark border-0" id="gmail" placeholder="Gurdian Email">
+                                    <label for="gmail">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-dark border-0" id="cname" placeholder="Child Name">
+                                    <label for="cname">Your Mobile</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-dark border-0" id="cage" placeholder="Child Age">
+                                    <label for="cage">Service Type</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control bg-dark border-0" placeholder="Leave a message here" id="message" style="height: 100px"></textarea>
+                                    <label for="message">Message</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment End -->
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <img src="./imgs/sgk_white-removebg-preview.png" alt="Saudi Vision 2030 Logo" class="img-fluid mb-3">
+                    <p>At SGK Contracting, we're committed to providing exceptional contract services that meet and
+                        exceed your expectations. Feel free to get in touch with us using the information below:</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-primary me-1" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square btn-outline-primary me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square btn-outline-primary me-1" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-square btn-outline-primary me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Address</h4>
+                    <p><i class="fa fa-map-marker-alt me-3"></i>Prince Mashhoor Road, Jubail City Center, Al Jubail </p>
+                    <p><i class="fa fa-phone-alt me-3"></i>+966564989158</p>
+                    <p><i class="fa fa-phone-alt me-3"></i>+966582507975</p>
+                    <p><i class="fa fa-envelope me-3"></i>info@sgksaudi.com</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Quick Links</h4>
+                    <a class="btn btn-link" href="index.html">Home</a>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="service.html">Sectors</a>
+                    <a class="btn btn-link" href="equipment-rental.html">Equipment Supply</a>
+                    <a class="btn btn-link" href="material-trading.html">Material Trading</a>
+                    <a class="btn btn-link" href="manpower-supply.html">Manpower Supply</a>
+                    <a class="btn btn-link" href="general-contracting.html">General Contracting</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Turning Dreams into Reality</h4>
+                    <!-- The user-provided logo is placed here -->
+                    <img src="./imgs/Saudi_Vision_2030_logo.svg (1).png" alt="Saudi Vision 2030 Logo" class="img-fluid mb-3"
+                        style="background-color: white; padding: 10px; border-radius: 5px; max-width: 200px;">
+                    <!-- The user-provided content is placed here -->
+                    <p>We don't just build structures; we bring ideas to life. Our approach is rooted in the belief
+                        that innovation and creativity are at the heart of every successful project. When you choose
+                        SGK Contracting, you're choosing a partner who will nurture your concept, refine it, and
+                        ultimately turn it into a construction masterpiece.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a href="#">SGK Contracting 2025</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+    
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

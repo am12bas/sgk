@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>SGK - General Contracting Service</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet (match index.html footer styles) -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- COMPLETE INLINE CSS -->
+    <style>
+        :root {
+            --primary: #FF6F0F;
+            --secondary: #2B394A;
+            --light: #F8F9FA;
+            --dark: #1E2734;
+        }
+
+        body {
+            background: #FFFFFF;
+            color: #666666;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        h1, h2, h3, .h2, .h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+        }
+        
+        h6 {
+             color: var(--primary);
+        }
+
+        .fw-medium {
+            font-weight: 500 !important;
+        }
+
+        .fw-bold {
+            font-weight: 700 !important;
+        }
+
+        .back-to-top {
+            position: fixed;
+            display: none;
+            right: 45px;
+            bottom: 45px;
+            z-index: 99;
+        }
+
+        #spinner {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .5s ease-out, visibility 0s linear .5s;
+            z-index: 99999;
+        }
+
+        #spinner.show {
+            transition: opacity .5s ease-out, visibility 0s linear 0s;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: .5s;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            color: #FFFFFF;
+        }
+
+        .navbar-light {
+             background: #fff !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link {
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            padding: 35px 15px;
+            color: var(--dark);
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+            transition: .5s;
+        }
+
+        .sticky-top.navbar-light .navbar-nav .nav-link {
+            padding: 20px 15px;
+        }
+
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(30, 39, 52, .8), rgba(30, 39, 52, .8)), url(https://images.unsplash.com/photo-1581092448348-7d23b3923b7e?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MjcyOTU5ODJ8&ixlib=rb-4.0.3&q=85&w=1920) center center no-repeat;
+            background-size: cover;
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: var(--light);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f3f4 100%);
+            padding: 80px 0;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .hero-section p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .hero-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(43, 57, 74, 0.1);
+        }
+        
+        .features-section {
+            background: #FFFFFF;
+            padding: 100px 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+        .feature-card {
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .feature-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .feature-description {
+            color: #6c757d;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        /* Footer styles now inherited from css/style.css to match index */
+
+    </style>
+     <script>
+      fetch("navbar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("navbar").innerHTML = data;
+        });
+    </script>
+</head>
+
+<body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    
+       <div id="navbar"></div>
+
+    
+    <div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center py-5">
+            <h1 class="display-4 text-white animated slideInDown mb-4">General Contracting</h1>
+            <nav aria-label="breadcrumb" class="animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Our Services</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
+                    <h6 class="text-primary text-uppercase">Turning Dreams Into Reality</h6>
+                    <h1 class="display-5 mb-4">We Build Your Vision</h1>
+                    <p class="my-4">
+                        We don’t just build structures; we bring ideas to life. Our approach is rooted in the belief that innovation and creativity are at the heart of every successful project. When you choose SGK Contracting, you’re choosing a partner who will nurture your concept, refine it, and ultimately turn it into a construction masterpiece.
+                    </p>
+                    <a href="#" class="btn btn-primary btn-lg">EXPLORE</a>
+                </div>
+                <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.3s">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MjcyOTgzNTV8&ixlib=rb-4.0.3&q=85&w=1200" alt="Modern architectural home">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h6 class="text-primary text-uppercase mb-2">Our Services</h6>
+                <h1 class="display-6 mb-4">What We Offer</h1>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.1s">
+                    <h3 class="feature-title">Project Management</h3>
+                    <p class="feature-description">Our seasoned project managers provide end-to-end project management solutions, overseeing every detail to ensure your project stays on track. From initial planning to final execution, we keep your project within scope, on budget, and on schedule.</p>
+                </div>
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.2s">
+                    <h3 class="feature-title">Skilled Workforce</h3>
+                    <p class="feature-description">Our skilled workforce, available for rental, is seamlessly integrated into our general contracting services. We have experienced professionals who can execute tasks efficiently and meet the highest industry standards, ensuring quality workmanship.</p>
+                </div>
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.3s">
+                    <h3 class="feature-title">Construction Materials Supply</h3>
+                    <p class="feature-description">As a one-stop construction solutions provider, we offer a wide range of materials sourced from trusted suppliers. Our materials supply is coordinated with our contracting services to ensure that the right materials are delivered to your project site when needed.</p>
+                </div>
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.1s">
+                    <h3 class="feature-title">Equipment Rental</h3>
+                    <p class="feature-description">Our equipment rental services provide access to a diverse fleet of construction machinery, helping you meet your project's equipment requirements without the burden of ownership and maintenance.</p>
+                </div>
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.2s">
+                    <h3 class="feature-title">Budget Management</h3>
+                    <p class="feature-description">We understand that keeping costs under control is a priority. Our budget management experts work closely with you to develop and maintain a budget that aligns with your project goals, delivering cost-effective solutions.</p>
+                </div>
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.3s">
+                    <h3 class="feature-title">Quality Assurance</h3>
+                    <p class="feature-description">Quality is at the core of our contracting services. We maintain rigorous quality control standards throughout the construction process to ensure that your project is completed to your satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <img src="./imgs/sgk_white-removebg-preview.png" alt="Saudi Vision 2030 Logo" class="img-fluid mb-3">
+                    <p>Your trusted partner in construction, providing quality services in equipment rental, material trading, and general contracting.</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-primary me-1" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square btn-outline-primary me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square btn-outline-primary me-1" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-square btn-outline-primary me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Address</h4>
+                    <p><i class="fa fa-map-marker-alt me-3"></i>Prince Mashhoor Road, Jubail City Center, Al Jubail </p>
+                    <p><i class="fa fa-phone-alt me-3"></i>+966564989158</p>
+                    <p><i class="fa fa-phone-alt me-3"></i>+966582507975</p>
+                    <p><i class="fa fa-envelope me-3"></i>info@sgksaudi.com</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Quick Links</h4>
+                    <a class="btn btn-link" href="index.html">Home</a>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="service.html">Sectors</a>
+                    <a class="btn btn-link" href="equipment-rental.html">Equipment Supply</a>
+                    <a class="btn btn-link" href="material-trading.html">Material Trading</a>
+                    <a class="btn btn-link" href="manpower-supply.html">Manpower Supply</a>
+                    <a class="btn btn-link" href="general-contracting.html">General Contracting</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Turning Dreams into Reality</h4>
+                    <img src="./imgs/Saudi_Vision_2030_logo.svg (1).png" alt="Saudi Vision 2030 Logo" class="img-fluid mb-3" style="background-color: white; padding: 10px; border-radius: 5px; max-width: 200px;">
+                    <p>We don't just build structures; we bring ideas to life. Our approach is rooted in the belief that innovation and creativity are at the heart of every successful project.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a href="#">SGK Contracting 2025</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.js"></script>
+    
+    <!-- Template Javascript -->
+    <script>
+        (function ($) {
+            "use strict";
+
+            // Spinner
+            var spinner = function () {
+                setTimeout(function () {
+                    if ($('#spinner').length > 0) {
+                        $('#spinner').removeClass('show');
+                    }
+                }, 1);
+            };
+            spinner();
+            
+            
+            // Initiate the wowjs
+            new WOW().init();
+
+
+            // Sticky Navbar
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 45) {
+                    $('.navbar').addClass('sticky-top shadow-sm');
+                } else {
+                    $('.navbar').removeClass('sticky-top shadow-sm');
+                }
+            });
+            
+            
+            // Back to top button
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 300) {
+                    $('.back-to-top').fadeIn('slow');
+                } else {
+                    $('.back-to-top').fadeOut('slow');
+                }
+            });
+            $('.back-to-top').click(function () {
+                $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+                return false;
+            });
+
+        })(jQuery);
+    </script>
+</body>
+
+</html>
+

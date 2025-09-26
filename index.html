@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apex - Home Repair Website Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+    <!-- Tailwind CSS for styling -->
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+     .logos {
+  overflow: hidden;
+  padding: 30px 0;
+  background: #fff;
+  position: relative;
+}
+
+.logo_items {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.logo_items_left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.logo_items_right {
+  animation: scroll-right 30s linear infinite;
+}
+
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+.logo_items img {
+  height: 90px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Gradient edge fade (optional) */
+.logos::before, .logos::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 130px;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.logos::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 65%, transparent);
+}
+.logos::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 65%, transparent);
+}
+
+/* Pause on hover */
+.logos:hover .logo_items_left,
+.logos:hover .logo_items_right {
+  animation-play-state: paused;
+}
+
+
+    </style>
+    <script>
+      fetch("navbar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("navbar").innerHTML = data;
+        });
+    </script>
+  </head>
+
+  <body>
+    <!-- Spinner Start -->
+    <div
+      id="spinner"
+      class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+    >
+      <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+    
+
+
+    <div id="navbar"></div>
+    <!-- Navbar End -->
+     <body class="bg-white"> <!-- Changed body background to white for seamless transition -->
+
+    
+ <!-- Hero Section Start -->
+    <div class="position-relative overflow-hidden" style="height: 100vh;">
+      <video
+        class="position-absolute top-0 start-0 w-100 h-100"
+        autoplay
+        loop
+        muted
+        playsinline
+        poster="https://placehold.co/1920x1080/000000/FFFFFF?text=Loading+Video..."
+        style="object-fit: cover;"
+      >
+        <source src="imgs/SGK V.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.5);"></div>
+      <div class="position-absolute top-50 start-50 translate-middle text-center text-white px-3"></div>
+      <div class="position-absolute bottom-0 start-0 w-100">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+          <path fill="rgba(255,255,255,0.3)" d="M0,160L48,176C96,192,192,224,288,218.7C384,213,480,171,576,149.3C672,128,768,128,864,149.3C960,171,1056,213,1152,224C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+      </div>
+      <div class="position-absolute bottom-0 start-0 w-100">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+          <path fill="#ffffff" d="M0,256L60,229.3C120,203,240,149,360,144C480,139,600,181,720,197.3C840,213,960,203,1080,186.7C1200,171,1320,149,1380,138.7L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+      </div>
+    </div>
+    <!-- Hero Section End -->
+
+    <!-- <div class="container-fluid p-0 mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="w-100" src="img/carousel-1.jpg" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-12 col-lg-10">
+                                    <h5 class="text-light text-uppercase mb-3 animated slideInDown">Welcome to SGK</h5>
+                                    <h1 class="display-2 text-light mb-3 animated slideInDown">We build Values TOGETHER</h1>
+                                    <ol class="breadcrumb mb-4 pb-2">
+                                        <li class="breadcrumb-item fs-5 text-light">EQUIPMENT RENTAL</li>
+                                        <li class="breadcrumb-item fs-5 text-light">MATERIAL TRADING</li>
+                                        
+                                    </ol>
+                                    <a href="" class="btn btn-primary py-3 px-5">More Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="w-100" src="img/carousel-2.jpg" alt="Image">
+                    <div class="carousel-caption">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-12 col-lg-10">
+                                    <h5 class="text-light text-uppercase mb-3 animated slideInDown"></h5>
+                                    <h1 class="display-2 text-light mb-3 animated slideInDown">CONSTRUCTION CRAFTSMANSHIP REDEFINED</h1>
+                                    <ol class="breadcrumb mb-4 pb-2">
+                                      <li class="breadcrumb-item fs-5 text-light">MANPOWER SUPPLY</li>
+                                        <li class="breadcrumb-item fs-5 text-light">GENERAL CONTRACTING</li>
+                                        
+                                    </ol>
+                                    <a href="" class="btn btn-primary py-3 px-5">More Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#header-carousel"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div> -->
+    <!-- Carousel End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+            <div
+              class="position-relative overflow-hidden ps-5 pt-5 h-100"
+              style="min-height: 400px"
+            >
+              <img
+                class="position-absolute w-100 h-100"
+                src="./double-exposure-engineer-holding-blueprints-city-skyline-ai-generated.jpg"
+                alt=""
+                style="object-fit: cover"
+              />
+              <!-- <div class="position-absolute top-0 start-0 bg-white pe-3 pb-3" style="width: 200px; height: 200px;">
+                            <div class="d-flex flex-column justify-content-center text-center bg-primary h-100 p-3">
+                                <h1 class="text-white">25</h1>
+                                <h2 class="text-white">Years</h2>
+                                <h5 class="text-white mb-0">Experience</h5>
+                            </div>
+                        </div> -->
+            </div>
+          </div>
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+            <div class="h-100">
+              <div class="border-start border-5 border-primary ps-4 mb-5">
+                <h6 class="text-body text-uppercase mb-2">About Us</h6>
+                <h1 class="display-6 mb-0">Where Quality Meets Innovation</h1>
+              </div>
+              <p>
+                SGK Contracting is a trusted name in the contracting business, committed to delivering quality results from the start. Although new to the field, SGK Contracting focuses on hiring only the most skilled professionals and invests in continuous training to ensure top-tier expertise. A key advantage is that the company owns all equipment and facilities outright, enabling it to share direct knowledge and cost savings with its clients. SGK Contracting is dedicated to building lasting client relationships through exceptional service and transparency.
+              </p>
+              <!-- <p class="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet</p> -->
+              <div class="border-top mt-4 pt-4">
+                <div class="row g-4">
+                  <div class="col-sm-4 d-flex wow fadeIn" data-wow-delay="0.1s">
+                    <i
+                      class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                    ></i>
+                    <h6 class="mb-0">Ontime at services</h6>
+                  </div>
+                  <div class="col-sm-4 d-flex wow fadeIn" data-wow-delay="0.3s">
+                    <i
+                      class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                    ></i>
+                    <h6 class="mb-0">Quality workmanship</h6>
+                  </div>
+                  <div class="col-sm-4 d-flex wow fadeIn" data-wow-delay="0.5s">
+                    <i
+                      class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                    ></i>
+                    <h6 class="mb-0">Verified professionals</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Facts Start -->
+    <div class="container-fluid my-5 p-0">
+      <div class="row g-0">
+        <div class="col-xl-3 col-sm-6 wow fadeIn" data-wow-delay="0.1s">
+          <div class="position-relative">
+            <img
+              class="img-fluid w-100"
+              src="./Heavy-Equipment-Rental (1).jpg"
+              alt=""
+            />
+            <div class="facts-overlay">
+              <h1 class="display-1">01</h1>
+              <h4 class="text-white mb-3">EQUIPMENT RENTAL</h4>
+              <!-- <p class="text-white">Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet</p> -->
+              <a class="text-white small" href=""
+                >READ MORE<i class="fa fa-arrow-right ms-3"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 wow fadeIn" data-wow-delay="0.3s">
+          <div class="position-relative">
+            <img
+              class="img-fluid w-100"
+              src="./istockphoto-672320826-612x612 (1).jpg"
+              alt=""
+            />
+            <div class="facts-overlay">
+              <h1 class="display-1">02</h1>
+              <h4 class="text-white mb-3">MATERIAL TRADING</h4>
+              <!-- <p class="text-white">Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet</p> -->
+              <a class="text-white small" href=""
+                >READ MORE<i class="fa fa-arrow-right ms-3"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 wow fadeIn" data-wow-delay="0.5s">
+          <div class="position-relative">
+            <img class="img-fluid w-100" src="./manpower.jpg" alt="" />
+            <div class="facts-overlay">
+              <h1 class="display-1">03</h1>
+              <h4 class="text-white mb-3">MANPOWER SUPPLY</h4>
+              <!-- <p class="text-white">Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet</p> -->
+              <a class="text-white small" href=""
+                >READ MORE<i class="fa fa-arrow-right ms-3"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 wow fadeIn" data-wow-delay="0.7s">
+          <div class="position-relative">
+            <img
+              class="img-fluid w-100"
+              src="./civil-engineer-construction-worker-manager-holding-digital-tablet-blueprints-talking-planing-about-construction-site-cooperation-teamwork-concept.jpg"
+              alt=""
+            />
+            <div class="facts-overlay">
+              <h1 class="display-1">04</h1>
+              <h4 class="text-white mb-3">GENERAL CONTRACTING</h4>
+              <!-- <p class="text-white">Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet</p> -->
+              <a class="text-white small" href=""
+                >READ MORE<i class="fa fa-arrow-right ms-3"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Facts End -->
+
+    <!-- Features Start -->
+    <div class="container-xxl py-5">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="border-start border-5 border-primary ps-4 mb-5">
+              <h6 class="text-body text-uppercase mb-2">Why Choose Us!</h6>
+              <h1 class="display-6 mb-0">Array of services</h1>
+            </div>
+            <p class="mb-5">
+              We take pride in delivering innovative, reliable, and
+              cost-effective solutions for both residential and industrial
+              projects. With years of proven expertise, we ensure every project
+              is handled with precision, professionalism, and a customer-first
+              approach
+            </p>
+            <div class="row gy-5 gx-4">
+              <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
+                <div class="d-flex align-items-center mb-3">
+                  <i
+                    class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                  ></i>
+                  <h6 class="mb-0">Empowering Your Projects</h6>
+                </div>
+                <span
+                  >Ensure the success of your construction project with our
+                  top-tier equipment rentals. We provide a wide selection of
+                  well-maintained machinery and tools, from excavators to
+                  concrete mixers. Our equipment is available for short-term and
+                  long-term rentals, and we ensure that it's ready for action
+                  when you need it.</span
+                >
+              </div>
+              <div class="col-sm-6 wow fadeIn" data-wow-delay="0.2s">
+                <div class="d-flex align-items-center mb-3">
+                  <i
+                    class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                  ></i>
+                  <h6 class="mb-0">Quality Materials, Timely Delivery</h6>
+                </div>
+                <span
+                  >Count on us for reliable Material Trading services. We source
+                  high-quality construction materials and deliver them right to
+                  your project site. Our efficient logistics ensure that you
+                  have the right materials at the right time, reducing downtime
+                  and cost overruns.</span
+                >
+              </div>
+              <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
+                <div class="d-flex align-items-center mb-3">
+                  <i
+                    class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                  ></i>
+                  <h6 class="mb-0">Skilled Hands for Your Vision</h6>
+                </div>
+                <span
+                  >Our dedicated workforce is skilled, experienced, and ready to
+                  bring your project to life. From construction laborers to
+                  specialized tradespeople, we supply the manpower you need to
+                  keep your project on schedule and within budget.</span
+                >
+              </div>
+              <div class="col-sm-6 wow fadeIn" data-wow-delay="0.4s">
+                <div class="d-flex align-items-center mb-3">
+                  <i
+                    class="fa fa-check fa-2x text-primary flex-shrink-0 me-3"
+                  ></i>
+                  <h6 class="mb-0">Your Trusted Construction Partner</h6>
+                </div>
+                <span
+                  >From start to finish, our general contracting services ensure
+                  seamless project delivery. We handle planning, permitting,
+                  construction, and finishing touches—always on time, within
+                  budget, and with quality you can trust.
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+            <div
+              class="position-relative overflow-hidden ps-5 pt-5 h-100"
+              style="min-height: 400px"
+            >
+              <img
+                class="position-absolute w-100 h-100"
+                src="img/feature.jpg"
+                alt=""
+                style="object-fit: cover"
+              />
+              <div
+                class="position-absolute top-0 start-0 bg-white pe-3 pb-3"
+                style="width: 200px; height: 200px"
+              >
+                <div
+                  class="d-flex flex-column justify-content-center text-center bg-primary h-100 p-3"
+                >
+                  <h1 class="text-white">Your</h1>
+                  <h2 class="text-white">Reliable</h2>
+                  <h5 class="text-white mb-0">Partner</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Features End -->
+
+
+    <!-- Service End -->
+    <center>
+      <h2>OUR VALUED CLIENTS</h2>
+    </center>
+
+    <div class="logos">
+      <div class="logo_items logo_items_left">
+        <img src="./imgs/lnt.png" />
+        <img src="./imgs/New Project - 2023-10-03T112157.102.png" />
+        <img src="./imgs/Saudi-Aramco-Logo.jpg" />
+        <img src="./imgs/New Project - 2023-10-03T112245.064.png" />
+        <img src="./imgs/samsung one.png" />
+        <img src="./imgs/hyundai.jpeg" />
+        <!-- Duplicate logos for loop -->
+        <img src="./imgs/lnt.png" />
+        <img src="./imgs/New Project - 2023-10-03T112157.102.png" />
+        <img src="./imgs/Saudi-Aramco-Logo.jpg" />
+        <img src="./imgs/New Project - 2023-10-03T112245.064.png" />
+        <img src="./imgs/samsung one.png" />
+        <img src="./imgs/hyundai.jpeg" />
+      </div>
+      <div class="logo_items logo_items_right">
+        <img src="imgs/image.png" />
+        <img src="./imgs/New Project - 2023-10-03T112157.102.png" />
+        <img src="./imgs/Saudi-Aramco-Logo.jpg" />
+        <img src="./imgs/New Project - 2023-10-03T112245.064.png" />
+        <img src="./imgs/samsung one.png" />
+        <img src="./imgs/hyundai.jpeg" />
+        <!-- Duplicate logos for loop -->
+        <img src="imgs/image.png" />
+        <img src="./imgs/New Project - 2023-10-03T112157.102.png" />
+        <img src="./imgs/Saudi-Aramco-Logo.jpg" />
+        <img src="./imgs/New Project - 2023-10-03T112245.064.png" />
+        <img src="./imgs/samsung one.png" />
+        <img src="./imgs/hyundai.jpeg" />
+      </div>
+    </div>
+    
+
+    <!-- Appointment Start -->
+    <div
+      class="container-fluid appointment my-5 py-5 wow fadeIn"
+      data-wow-delay="0.1s"
+    >
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-lg-5 col-md-6 wow fadeIn" data-wow-delay="0.3s">
+            <div class="border-start border-5 border-primary ps-4 mb-5">
+              <h6 class="text-white text-uppercase mb-2">Contact Us</h6>
+              <h1 class="display-6 text-white mb-0">Let’s Get In Touch</h1>
+            </div>
+            <p class="text-white mb-0">
+              Have questions or need our assistance? Our team is ready to help
+              you with service and maintenance needs. Reach out using the
+              details below or send us a message using the form.
+            </p>
+          </div>
+          <div class="col-lg-7 col-md-6 wow fadeIn" data-wow-delay="0.5s">
+            <form
+              id="contactForm"
+              method="post"
+              action="https://formsubmit.co/airdrop9919@gmail.com"
+            >
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input
+                      type="text"
+                      class="form-control bg-dark border-0"
+                      id="gname"
+                      placeholder="Gurdian Name"
+                    />
+                    <label for="gname">Your Name</label>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input
+                      type="email"
+                      class="form-control bg-dark border-0"
+                      id="gmail"
+                      placeholder="Gurdian Email"
+                    />
+                    <label for="gmail">Your Email</label>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input
+                      type="text"
+                      class="form-control bg-dark border-0"
+                      id="cname"
+                      placeholder="Child Name"
+                    />
+                    <label for="cname">Your Mobile</label>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input
+                      type="text"
+                      class="form-control bg-dark border-0"
+                      id="cage"
+                      placeholder="Child Age"
+                    />
+                    <label for="cage">Service Type</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea
+                      class="form-control bg-dark border-0"
+                      placeholder="Leave a message here"
+                      id="message"
+                      style="height: 100px"
+                    ></textarea>
+                    <label for="message">Message</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-primary w-100 py-3" type="submit">
+                    Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+            <script src="assets\js\thanks.js"></script>
+            <script>
+              handleFormSubmission("contactForm", "thank_you.html");
+              function handleFormSubmission(formId, redirectUrl) {
+                document.addEventListener("DOMContentLoaded", function () {
+                  let form = document.getElementById(formId);
+                  if (!form) {
+                    console.error("Form not found: " + formId);
+                    return;
+                  }
+
+                  form.addEventListener("submit", function (event) {
+                    event.preventDefault(); // Prevent default form submission
+
+                    let formData = new FormData(form);
+
+                    fetch(form.action, {
+                      method: form.method,
+                      body: formData,
+                    })
+                      .then((response) => {
+                        if (response.ok) {
+                          window.location.href = redirectUrl; // Redirect on success
+                        } else {
+                          alert("There was an issue submitting the form.");
+                        }
+                      })
+                      .catch((error) => {
+                        console.error("Error:", error);
+                      });
+                  });
+                });
+              }
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- Footer Start -->
+    <div
+      class="container-fluid bg-dark footer mt-5 pt-5 wow fadeIn"
+      data-wow-delay="0.1s"
+    >
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-lg-3 col-md-6">
+            <img
+              src="./imgs/sgk_white-removebg-preview.png"
+              alt="Saudi Vision 2030 Logo"
+              class="img-fluid mb-3"
+            />
+            <p>
+              At SGK Contracting, we're committed to providing exceptional
+              contract services that meet and exceed your expectations. Feel
+              free to get in touch with us using the information below:
+            </p>
+            <div class="d-flex pt-2">
+              <a class="btn btn-square btn-outline-primary me-1" href=""
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a class="btn btn-square btn-outline-primary me-1" href=""
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a class="btn btn-square btn-outline-primary me-1" href=""
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a class="btn btn-square btn-outline-primary me-0" href=""
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4 class="text-light mb-4">Address</h4>
+            <p>
+              <i class="fa fa-map-marker-alt me-3"></i>Prince Mashhoor Road,
+              Jubail City Center, Al Jubail 
+            </p>
+            <p><i class="fa fa-phone-alt me-3"></i>+966564989158</p>
+            <p><i class="fa fa-phone-alt me-3"></i>+966582507975</p>
+            <p><i class="fa fa-envelope me-3"></i>info@sgksaudi.com</p>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4 class="text-light mb-4">Quick Links</h4>
+            <a class="btn btn-link" href="index.html">Home</a>
+            <a class="btn btn-link" href="about.html">About Us</a>
+            <a class="btn btn-link" href="service.html">Sectors</a>
+            <a class="btn btn-link" href="equipment-rental.html">Equipment Supply</a>
+            <a class="btn btn-link" href="material-trading.html">Material Trading</a>
+            <a class="btn btn-link" href="manpower-supply.html">Manpower Supply</a>
+            <a class="btn btn-link" href="general-contracting.html">General Contracting</a>
+            <a class="btn btn-link" href="contact.html">Contact Us</a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4 class="text-light mb-4">Turning Dreams into Reality</h4>
+            <!-- The user-provided logo is placed here -->
+            <img
+              src="./imgs/Saudi_Vision_2030_logo.svg (1).png"
+              alt="Saudi Vision 2030 Logo"
+              class="img-fluid mb-3"
+              style="
+                background-color: white;
+                padding: 10px;
+                border-radius: 5px;
+                max-width: 200px;
+              "
+            />
+            <!-- The user-provided content is placed here -->
+            <p>
+              We don't just build structures; we bring ideas to life. Our
+              approach is rooted in the belief that innovation and creativity
+              are at the heart of every successful project. When you choose SGK
+              Contracting, you're choosing a partner who will nurture your
+              concept, refine it, and ultimately turn it into a construction
+              masterpiece.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="container-fluid copyright">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+              &copy; <a href="#">SGK Contracting 2025</a>, All Right Reserved.
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+      ><i class="bi bi-arrow-up"></i
+    ></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
